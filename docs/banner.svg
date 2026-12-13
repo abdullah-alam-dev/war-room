@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420">
+<style>
+.t{font-family:Impact,'Haettenschweiler','Arial Narrow Bold','Arial Black',sans-serif}
+.m{font-family:Consolas,'Courier New',monospace;font-weight:700}
+.flick{animation:flick 5s infinite} @keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.35}95%{opacity:1}97%{opacity:.6}}
+.pulse{animation:pulse 1.2s infinite} @keyframes pulse{50%{opacity:.2}}
+.sweep{animation:sweep 4s linear infinite;transform-origin:1105px 205px} @keyframes sweep{to{transform:rotate(360deg)}}
+.tick{animation:tick 60s linear infinite} @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.type{animation:type 3.5s steps(40) 1 both} @keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+</style>
+<defs>
+ <radialGradient id="glow" cx="30%" cy="0%" r="90%"><stop offset="0" stop-color="#2a1216"/><stop offset=".6" stop-color="#0b0e14"/><stop offset="1" stop-color="#06080c"/></radialGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff0d"/></pattern>
+ <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#00000055"/></pattern>
+ <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4d4d" stop-opacity="0"/><stop offset="1" stop-color="#ff4d4d" stop-opacity=".55"/></linearGradient>
+ <filter id="bloom"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1280" height="420" fill="url(#glow)"/><rect width="1280" height="420" fill="url(#grid)"/>
+<rect x="0" y="0" width="1280" height="6" fill="#ff4d4d"/>
+<g transform="translate(60 52)"><rect width="330" height="30" fill="#ff4d4d18" stroke="#ff4d4d88"/>
+ <circle cx="18" cy="15" r="5" fill="#ff4d4d" class="pulse"/><text x="34" y="20" class="m" fill="#ff4d4d" font-size="14" letter-spacing="3">PRIORITY ONE · ALL CHANNELS</text></g>
+<g class="flick" filter="url(#bloom)"><text x="56" y="205" class="t" font-size="140" fill="#e8edf3" letter-spacing="4">WAR <tspan fill="#ff4d4d">ROOM</tspan></text></g>
+<text x="62" y="252" class="m type" font-size="27" fill="#ffb020">You're in charge. Everything is on fire.</text>
+<text x="62" y="290" class="m" font-size="16" fill="#7d8a9c">AN AI CRISIS-COMMAND SIMULATOR · 14 DAYS · 3 ADVISORS · 1 COUNTRY</text>
+<g transform="translate(1105 205)"><circle r="120" fill="#0d1a14" stroke="#3ddc9744" stroke-width="2"/><circle r="80" fill="none" stroke="#3ddc9733"/><circle r="40" fill="none" stroke="#3ddc9733"/>
+ <path d="M-120 0H120M0-120V120" stroke="#3ddc9722"/></g>
+<g class="sweep"><path d="M1105 205 L1225 205 A120 120 0 0 0 1190 120 Z" fill="url(#beam)" opacity=".8"/></g>
+<circle cx="1150" cy="150" r="5" fill="#ff4d4d" class="pulse"/><circle cx="1060" cy="260" r="4" fill="#ffb020" class="pulse"/><circle cx="1170" cy="250" r="4" fill="#ff4d4d" class="pulse"/>
+<rect x="0" y="344" width="1280" height="44" fill="#ff4d4d"/>
+<rect x="0" y="344" width="170" height="44" fill="#0b0e14"/><text x="18" y="373" class="m" font-size="17" fill="#ff4d4d" letter-spacing="2">● LIVE WIRE</text>
+<svg x="170" y="344" width="1110" height="44"><g class="tick"><text x="20" y="29" class="m" font-size="18" fill="#0b0e14">&#x27;WE ARE NOT ALONE,&#x27; SAYS LEADER   ◆   TROOPS RING THE ARRAY   ◆   SIGNAL DATA SOLD TO TECH GIANTS   ◆   LISTENERS GIVEN A WINDOW   ◆   OBSERVER SEATS SOLD FOR AID   ◆   &#x27;NOTHING HAS CHANGED EXCEPT OUR SKY&#x27;   ◆   FIRST CONTACT, BROUGHT TO YOU BY...   ◆   A NATION KEEPS VIGIL   ◆   VALLEY EVACUATION ORDERED   ◆   VILLAGES SACRIFICED TO SAVE THE CITY   ◆   ARMY BRIDGES THE AMSEL   ◆   ARMY TAKES OVER FLOOD CAMPS   ◆   EAST SIDE SEALED   ◆   INSURERS&#x27; ASSETS FROZEN   ◆   LEADER TOPPLED   ◆   &#x27;WE ARE NOT ALONE,&#x27; SAYS LEADER   ◆   TROOPS RING THE ARRAY   ◆   SIGNAL DATA SOLD TO TECH GIANTS   ◆   LISTENERS GIVEN A WINDOW   ◆   OBSERVER SEATS SOLD FOR AID   ◆   &#x27;NOTHING HAS CHANGED EXCEPT OUR SKY&#x27;   ◆   FIRST CONTACT, BROUGHT TO YOU BY...   ◆   A NATION KEEPS VIGIL   ◆   VALLEY EVACUATION ORDERED   ◆   VILLAGES SACRIFICED TO SAVE THE CITY   ◆   ARMY BRIDGES THE AMSEL   ◆   ARMY TAKES OVER FLOOD CAMPS   ◆   EAST SIDE SEALED   ◆   INSURERS&#x27; ASSETS FROZEN   ◆   LEADER TOPPLED</text></g></svg>
+<rect width="1280" height="420" fill="url(#scan)"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="490" viewBox="0 0 1260 490">
+<rect width="1260" height="490" rx="14" fill="#0b0e14"/><g transform="translate(30 40) rotate(-3 175 200)">
+<rect x="6" y="8" width="350" height="400" fill="#00000066"/>
+<rect width="350" height="400" fill="#efe6d2"/><rect width="350" height="400" fill="none" stroke="#b49c6a" stroke-width="2"/>
+<text x="175" y="46" text-anchor="middle" font-family="'Old English Text MT',Georgia,serif" font-size="27" font-weight="900" fill="#1d1a14">The Daily Meridian</text>
+<line x1="20" y1="60" x2="330" y2="60" stroke="#1d1a14" stroke-width="3"/><line x1="20" y1="65" x2="330" y2="65" stroke="#1d1a14"/>
+<text x="20" y="82" font-family="Georgia,serif" font-size="11" letter-spacing="2" fill="#4b3f2c">MORNING OF DAY 8</text>
+<text x="330" y="82" text-anchor="end" font-family="Georgia,serif" font-size="11" letter-spacing="2" fill="#4b3f2c">TONE: SCEPTICAL</text>
+<text x="20" y="118" font-family="Georgia,serif" font-size="29" font-weight="900" fill="#1d1a14"><tspan x="20" dy="0">FIRST CONTACT,</tspan><tspan x="20" dy="34">BROUGHT TO YOU</tspan><tspan x="20" dy="34">BY...</tspan></text>
+<text x="20" y="226" font-family="Georgia,serif" font-size="16" font-style="italic" fill="#5a4a32"><tspan x="20" dy="0">Approval craters 10; Stability</tspan><tspan x="20" dy="22">collapses 10</tspan></text>
+<text x="20" y="286" font-family="Georgia,serif" font-size="13.5" fill="#2b261d"><tspan x="20" dy="0">Confronted with ‘Should We Answer?’ on Day</tspan><tspan x="20" dy="19">7, Secretary-General Imani chose to sell</tspan><tspan x="20" dy="19">broadcast slots to sponsors. Within hours:</tspan><tspan x="20" dy="19">the treasury booms 8, approval craters 8.</tspan></text>
+</g><g transform="translate(430 40) rotate(1.5 175 200)">
+<rect x="6" y="8" width="350" height="400" fill="#00000066"/>
+<rect width="350" height="400" fill="#efe6d2"/><rect width="350" height="400" fill="none" stroke="#b49c6a" stroke-width="2"/>
+<text x="175" y="46" text-anchor="middle" font-family="'Old English Text MT',Georgia,serif" font-size="27" font-weight="900" fill="#1d1a14">The Riverside Herald</text>
+<line x1="20" y1="60" x2="330" y2="60" stroke="#1d1a14" stroke-width="3"/><line x1="20" y1="65" x2="330" y2="65" stroke="#1d1a14"/>
+<text x="20" y="82" font-family="Georgia,serif" font-size="11" letter-spacing="2" fill="#4b3f2c">MORNING OF DAY 6</text>
+<text x="330" y="82" text-anchor="end" font-family="Georgia,serif" font-size="11" letter-spacing="2" fill="#4b3f2c">TONE: HOSTILE</text>
+<text x="20" y="118" font-family="Georgia,serif" font-size="29" font-weight="900" fill="#1d1a14"><tspan x="20" dy="0">EAST SIDE SEALED</tspan></text>
+<text x="20" y="158" font-family="Georgia,serif" font-size="16" font-style="italic" fill="#5a4a32"><tspan x="20" dy="0">Approval craters 23; The economy</tspan><tspan x="20" dy="22">plunges 10</tspan></text>
+<text x="20" y="218" font-family="Georgia,serif" font-size="13.5" fill="#2b261d"><tspan x="20" dy="0">Confronted with ‘Contaminated’ on Day 5,</tspan><tspan x="20" dy="19">Marshal Brandt chose to seal the east side</tspan><tspan x="20" dy="19">to stop the spread. Within hours: approval</tspan><tspan x="20" dy="19">craters 9, stability firms 2, the economy</tspan><tspan x="20" dy="19">sinks 2.</tspan></text>
+</g><g transform="translate(830 40) rotate(-1.5 175 200)">
+<rect x="6" y="8" width="350" height="400" fill="#00000066"/>
+<rect width="350" height="400" fill="#efe6d2"/><rect width="350" height="400" fill="none" stroke="#b49c6a" stroke-width="2"/>
+<text x="175" y="46" text-anchor="middle" font-family="'Old English Text MT',Georgia,serif" font-size="27" font-weight="900" fill="#1d1a14">The Riverside Herald</text>
+<line x1="20" y1="60" x2="330" y2="60" stroke="#1d1a14" stroke-width="3"/><line x1="20" y1="65" x2="330" y2="65" stroke="#1d1a14"/>
+<text x="20" y="82" font-family="Georgia,serif" font-size="11" letter-spacing="2" fill="#4b3f2c">MORNING OF DAY 8</text>
+<text x="330" y="82" text-anchor="end" font-family="Georgia,serif" font-size="11" letter-spacing="2" fill="#4b3f2c">TONE: HOSTILE</text>
+<text x="20" y="118" font-family="Georgia,serif" font-size="29" font-weight="900" fill="#1d1a14"><tspan x="20" dy="0">LEADER TOPPLED</tspan></text>
+<text x="20" y="158" font-family="Georgia,serif" font-size="16" font-style="italic" fill="#5a4a32"><tspan x="20" dy="0">Approval craters 15; The treasury</tspan><tspan x="20" dy="22">drains 4</tspan></text>
+<text x="20" y="218" font-family="Georgia,serif" font-size="13.5" fill="#2b261d"><tspan x="20" dy="0">Confronted with ‘Looters in the Water’ on</tspan><tspan x="20" dy="19">Day 7, Marshal Brandt chose to</tspan><tspan x="20" dy="19">shoot-to-stop orders for looters. Within</tspan><tspan x="20" dy="19">hours: approval craters 13, stability firms</tspan><tspan x="20" dy="19">3.</tspan></text>
+</g></svg>

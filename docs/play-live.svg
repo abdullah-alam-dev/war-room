@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="86" viewBox="0 0 560 86">
+<style>.p{animation:p 1.6s infinite}@keyframes p{50%{opacity:.55}}.m{font-family:Consolas,'Courier New',monospace;font-weight:700}</style>
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff3b3b"/><stop offset="1" stop-color="#ff7a3b"/></linearGradient></defs>
+<rect x="3" y="3" width="554" height="80" rx="14" fill="none" stroke="#ff4d4d" stroke-width="3" class="p"/>
+<rect x="10" y="10" width="540" height="66" rx="10" fill="url(#g)"/>
+<path d="M46 26 L74 43 L46 60 Z" fill="#fff"/>
+<text x="92" y="52" class="m" font-size="26" fill="#fff" letter-spacing="3">PLAY IT LIVE</text>
+<text x="530" y="52" class="m" font-size="14" fill="#ffffffdd" text-anchor="end">free · no install</text>
+</svg>
