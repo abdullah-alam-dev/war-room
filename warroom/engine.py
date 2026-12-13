@@ -31,7 +31,7 @@ TITLES = {
     "Saviour": "History will build statues. You held the line and kept your soul.",
     "Iron Fist": "The country survived. Whether it forgave you is another question.",
     "The Accountant": "The books balanced. The people noticed what it cost them.",
-    "The Bleeding Heart": "You chose people over prudence every time â€” and somehow it held.",
+    "The Bleeding Heart": "You chose people over prudence every time — and somehow it held.",
     "The Ditherer": "You survived by never quite deciding. Historians are still waiting for a decision.",
     "Chaos Agent": "Fourteen days of lurching from fire to fire. The country lived in spite of you.",
     "The Survivor": "Not glorious. Not a disaster. You were still standing on day fourteen.",
@@ -84,7 +84,7 @@ class Scenario:
     tagline: str
     premise: str
     paper: str
-    days: list  # list[list[Event]] â€” candidates per day, first matching `when` wins
+    days: list  # list[list[Event]] — candidates per day, first matching `when` wins
     custom: bool = False
 
     def to_dict(self) -> dict:
@@ -206,7 +206,7 @@ class Game:
             contained += w if opt.contains else 0
         notes: list[dict] = []
         if overreach > 1:
-            notes.append({"type": "overreach", "note": f"Day {n} in a row of the same playbook â€” the backlash compounds (x{overreach:.2f}).", "effects": {}})
+            notes.append({"type": "overreach", "note": f"Day {n} in a row of the same playbook: diminishing returns, compounding backlash (x{overreach:.2f}).", "effects": {}})
         if contained < 0.5:
             self.escalation += 1
             self.open.append({"title": ev.title, "pressure": dict(ev.pressure), "age": 0, "from": day})
@@ -362,7 +362,7 @@ class Game:
 
     @classmethod
     def from_dict(cls, data: dict) -> "Game":
-        """Rebuild a game by replaying its decisions â€” saves double as determinism proofs."""
+        """Rebuild a game by replaying its decisions — saves double as determinism proofs."""
         g = cls(Scenario.from_dict(data["scenario"]), data["seed"], data.get("leader", "The Leader"))
         for d in data["decisions"]:
             g.decisions.append(d)

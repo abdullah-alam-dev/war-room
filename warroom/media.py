@@ -46,12 +46,13 @@ def newspaper(game, day: int | None = None) -> dict | None:
         return None
     d, dec = entry["day"], entry["decision"]
     who = game.leader
+    crisis = f"‘{entry['event']['title']}’"
     if dec["freeform"]:
-        lede = f"Facing {entry['event']['title']}, {who} issued a direct order on Day {d}: “{dec['label']}”"
+        lede = f"Confronted with {crisis} on Day {d}, {who} issued a direct order: “{dec['label']}”"
     elif dec["kind"] == "stall":
-        lede = f"Facing {entry['event']['title']}, {who} gave no order on Day {d}, commissioning a report instead"
+        lede = f"Confronted with {crisis} on Day {d}, {who} gave no order at all, commissioning a report instead"
     else:
-        lede = f"Facing {entry['event']['title']}, {who} chose on Day {d} to {_low(dec['label'])}"
+        lede = f"Confronted with {crisis} on Day {d}, {who} chose to {_low(dec['label'])}"
     paras = [lede + "."]
     imm = {k: v for k, v in entry["immediate"].items() if k != "media"}
     if imm:
