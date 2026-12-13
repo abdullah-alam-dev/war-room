@@ -1,0 +1,13 @@
+# Render Blueprint: one free web service, no API key required.
+services:
+  - type: web
+    name: war-room
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.5   # the version the 80-test suite was run on

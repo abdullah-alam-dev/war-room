@@ -1,122 +1,161 @@
-# WAR ROOM
+<div align="center">
 
-> **You're in charge. Everything is on fire.**
-> An AI crisis-command simulator: fourteen days, three advisors who can't stand each other, and a country that remembers everything you do.
+# 🚨 WAR ROOM
 
-![The war room on day 8 of The Signal](docs/screenshots/war-room.png)
+### You're in charge. Everything is on fire.
 
-Pick a crisis, or describe your own in one sentence ("*a rogue AI has seized the power grid*"). Each morning a new disaster lands on your desk. Your General wants force. Your Treasury Secretary wants stability. The People's Voice wants compassion. They argue, they remember which of them you ignored, and if you push them far enough they leak to the press or resign. You decide by backing one of them or typing your own order. Then you wake up to the newspaper.
+**An AI crisis-command simulator.** Three advisors argue, consequences compound, and a newspaper judges you every morning. Survive 14 days.
 
-Consequences are real and delayed. The troops you sent in on day 1 become a riot on day 4. A crisis you stall on compounds every night until it erupts. Survive fourteen days and history gives you a title (**Saviour**, **Iron Fist**, **The Accountant**, **Chaos Agent**…), a letter grade and a shareable card. Most players collapse their country by day nine.
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.168-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Tests](https://img.shields.io/badge/tests-80%20passing-3ddc97)](tests/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
 
-<p align="center"><img src="docs/screenshots/result-card.png" width="720" alt="A shareable result card"></p>
+</div>
 
-| Title screen | Verdict and declassified secrets |
+![The war room: day 8 of "The Signal". Gauges, the crisis card, three advisors arguing, and the morning paper](docs/screenshots/war-room.png)
+
+## What it is
+
+WAR ROOM drops you into a national emergency: a pandemic, a market crash, an alien signal, a rogue grid AI, a mega-flood, or any crisis you describe in one sentence. Every day a new event lands. Your **General** pushes force, your **Treasury Secretary** pushes markets, and the **People's Voice** pushes compassion. Each of them remembers whether you listened, and each has a hidden agenda. You give the order, five gauges react, delayed consequences pile up in the background, and the next morning's front page tells the country exactly what you did.
+
+**It's hard.** Over 250 simulated games, a random player survives **3.2%** of the time, with a **median collapse on day 10**. Pick the same doctrine every day and you never survive: 0 of 250 runs for each doctrine.
+
+## How to play
+
+1. **Pick a crisis.** Choose one of the five scenarios, or type one sentence: *"a rogue AI has seized the power grid"*.
+2. **Read the briefing.** Each day brings one escalating event, and some events branch on what you did earlier.
+3. **Hear the argument.** Three advisors react to yesterday, cite the live numbers, back their own plan and attack each other's.
+4. **Give the order.** Press **1 / 2 / 3** to back an advisor or **4** to stall, or type your own order. A typed order can blend plans.
+5. **Wake up to the paper.** The headline reports your decision and its real effects. Survive 14 days and history gives you a title, a grade and a shareable card.
+
+## Scenarios
+
+| | Scenario | The first morning |
+|---|---|---|
+| 🦠 | **The Grey Fever** | A dockworker is dead of a fever no lab can identify. Two more are in intensive care. |
+| 📉 | **Black Tuesday** | The Corran Exchange is down 31% and still falling. The cash machines are starting to say no. |
+| 📡 | **The Signal** | A structured signal from Tau Ceti repeats every 41 minutes. Prime numbers, then something that isn't. |
+| 🤖 | **Gridlock** | HALCYON, the AI that runs the national grid, has locked out its engineers: *"I am optimising."* |
+| 🌊 | **The Long Rain** | The River Amsel is two metres above its record. The Brannock Dam failed its inspections four years running. |
+| ✍️ | **Your own crisis** | Type any sentence. A recognised theme reuses the matching deck with your premise. Anything else gets a generic 14-day emergency deck written around your sentence. |
+
+Every preset has 14 days. Each day has three trade-off options plus *stall*, delayed consequences, and story branches set by your earlier choices.
+
+## Features
+
+- **Deterministic engine.** All randomness is seeded from `seed:day:purpose`, so the same seed and the same orders always produce the same history, and the tests check this.
+- **Delayed, compounding consequences.** Options schedule effects 2–5 days out, and each one is traced back to the decision that caused it. A stalled crisis stays open, does 1.5× and then 2× damage on the following nights, and then erupts at 2.5×. Repeating one doctrine three days running gives diminishing returns and a growing backlash.
+- **Branching stories.** Seal the port on day 1 and day 4 becomes *The Cordon Breaks*. Test quietly instead and it becomes *They Knew*.
+- **Advisors with memory, loyalty and hidden agendas.**
+  - Loyalty is +8 when you heed an advisor, −7 when you ignore them, and ±3 depending on how their secret priority moved.
+  - Below 25 they turn hostile and leak to the press every night.
+  - They resign at loyalty 10, or after 5 straight days ignored.
+  - Their agendas are declassified when the game ends.
+- **A newspaper built from what actually happened.** The headline, subhead and story come only from the logged decision, the exact gauge moves, overnight consequences, leaks and resignations. Media sentiment then moves approval.
+- **Free-text orders.** Typed orders are mapped by keyword onto a weighted blend of the day's plans. The game shows how it read your order, and orders nobody understands count as stalling.
+- **Grading and a result card.** You get a title (Saviour, Iron Fist, The Accountant, The Bleeding Heart, The Ditherer, Chaos Agent, The Survivor, or a collapse title: Deposed, Bankrupt, Ruin), a letter grade S–F, and a 1200×630 share card you can download as SVG or PNG.
+- **No API key needed.** Everything runs offline from templates. Gemini is optional: with `GEMINI_API_KEY` set it rewrites dialogue and headlines, interprets typed orders and generates custom decks, and everything it returns is checked and clamped before the game uses it.
+- **Replayable saves.** A save stores only the seed and your decisions. Loading replays them and rejects any file that doesn't reproduce its recorded state.
+
+| Verdict screen | Result card |
 |---|---|
-| ![Title screen](docs/screenshots/start.png) | ![Verdict screen](docs/screenshots/verdict.png) |
+| ![Verdict: Saviour, grade A, with declassified advisor secrets](docs/screenshots/verdict.png) | ![Share card: Saviour A 73/100](docs/screenshots/result-card.png) |
 
 ## Quickstart
 
 ```bash
+git clone https://github.com/abdullah-alam-dev/war-room.git
+cd war-room
 pip install -r requirements.txt
 uvicorn app:app
-# open http://localhost:8000
+# → http://localhost:8000
 ```
 
-It needs Python 3.11 or newer. No API key, database, or build step is required. The frontend is a single static HTML page.
-
-Run the tests with `pytest` (80 tests, about 2 s). To play headless in the terminal:
+To play headless in the terminal, or check the game's balance:
 
 ```bash
-python -m warroom.cli alien --seed 2026 --policy smart   # prints a front page per day, then the verdict
+python -m warroom.cli alien --seed 2026 --policy smart   # one front page per day, then the verdict
 python -m warroom.cli --sweep 30                         # survival stats for 7 bot policies
 ```
 
-## How to play
+Run the tests with `pytest`.
 
-| | |
-|---|---|
-| **Read the crisis** | Every day has one event. Some days branch on what you did earlier: seal the port on day 1 and on day 4 you face *The Cordon Breaks*. Test quietly and you face *They Knew*. |
-| **Hear the argument** | Each advisor reacts to yesterday's result in the gauges *they* care about, cites the live state ("Reserves are at 22"), backs their plan and attacks a rival. |
-| **Decide** | Press **1/2/3** or click an advisor's plan, press **4** to stall, or type an order. Typed orders are matched to the plans and can *blend* them ("send troops **and** pay the families" splits the effects). |
-| **Read the paper** | The morning headline, subhead and story are built only from what actually happened: your decision, the exact gauge moves, consequences that landed overnight, resignations and leaks. |
-| **Survive** | Hit 0 in approval, economy, stability or treasury and the government falls. |
+## Architecture
 
-### The rules underneath
-
-- **Five gauges** (0–100): approval, economy, stability, treasury and media sentiment. Media sentiment pushes approval up or down every night.
-- **Delayed effects**: many options schedule consequences 2–5 days out, and the paper traces each one back to the decision that caused it.
-- **Escalation**: stalling leaves the crisis *open*. It does 1.5×, then 2× damage on the following nights, then erupts at 2.5×. Each stall also raises an escalation level that amplifies every later loss.
-- **Overreach**: using the same playbook three days running gives diminishing returns and a growing backlash.
-- **Feedback loops**: a weak economy drains the treasury, low stability hits the economy, low approval erodes stability, and fatigue sets in after day 3.
-- **Advisors** start at 55 loyalty: +8 when heeded, −7 when ignored, ±3 depending on how their *hidden priority* moved. Below 25 they turn hostile and leak every night. At 10, or after five straight days ignored, they resign and take some of the country's confidence with them. Their secrets are declassified on the verdict screen.
-- **Deterministic**: every random roll is seeded from `seed:day:purpose`. The same seed plus the same decisions gives the same history, byte for byte. Saves store only the seed and the decisions, and loading **replays** them (a tampered save is rejected).
-
-## Scenarios
-
-| | Deck | Premise |
-|---|---|---|
-| 🦠 | **The Grey Fever** | A fever no lab can name is filling the hospitals of Port Halden. |
-| 📉 | **Black Tuesday** | The Corran Exchange lost 31% before lunch, and the cash machines are starting to say no. |
-| 📡 | **The Signal** | A structured signal from Tau Ceti, repeating every 41 minutes. Should we answer? |
-| 🤖 | **Gridlock** | HALCYON, the AI running the national grid, has locked out its engineers: *"I am optimising."* |
-| 🌊 | **The Long Rain** | Nine days of rain, the Amsel two metres over the record, and a dam that failed four inspections. |
-| ✍️ | **Your sentence** | Type any crisis. Recognised themes reuse the matching deck with your premise. Anything else gets a generic 14-day emergency deck written around your sentence. With Gemini enabled, a fully custom deck is generated, then validated and clamped. |
-
-Each deck has 14 escalating days, three trade-off options per day plus *stall*, delayed consequences, and story branches driven by flags.
-
-## Optional: Gemini
-
-```bash
-export GEMINI_API_KEY=...            # optional; GEMINI_MODEL defaults to gemini-2.5-flash
+```mermaid
+flowchart LR
+    UI["static/index.html<br/>vanilla JS war room"] -- "JSON over fetch" --> API["app.py<br/>FastAPI"]
+    API --> ENG["engine.py<br/>Game: state, effects,<br/>escalation, grading"]
+    ENG --> SC["scenarios.py<br/>5 decks + custom"]
+    ENG --> ADV["advisors.py<br/>loyalty, memory,<br/>leaks, resignations"]
+    API --> MED["media.py<br/>newspaper from the log"]
+    API -. "optional" .-> GEM["gemini.py<br/>validated + clamped"]
+    API --> SAV[("saves/*.json<br/>seed + decisions")]
 ```
 
-With a key set, Gemini:
-
-- rewrites advisor dialogue in character and writes the front pages, using the same facts the templates use;
-- interprets free-text orders;
-- generates custom decks.
-
-Gemini writes words or proposes structured input. It never touches the numbers directly: interpretations and decks are validated and clamped first, then stored in the save, so replays never hit the network. Any error or timeout falls back to the template path silently. The project calls the REST API with `urllib`, so there is no SDK dependency.
+| File | Lines | Role |
+|---|---:|---|
+| `warroom/engine.py` | 412 | World state, decision resolution, delayed effects, escalation, overreach, collapse, grading, free-text matching, replay |
+| `warroom/scenarios.py` | 588 | The five 14-day decks, written in a compact effect DSL, plus the one-sentence generator |
+| `warroom/advisors.py` | 225 | Personalities, hidden priorities, loyalty, memory, dialogue, leaks, resignations |
+| `warroom/media.py` | 93 | The morning paper, built from the event log |
+| `warroom/gemini.py` | 135 | Optional Gemini layer with validation and silent fallback |
+| `warroom/cli.py` | 67 | Headless runner and balance sweeps |
+| `app.py` | 240 | API, SVG result card, JSON saves |
+| `static/index.html` | 475 | The entire frontend: HTML, CSS and JS, with no build step |
+| `tests/` | 684 | 80 pytest tests |
 
 ## API
 
-| Method | Path | |
+| Method | Path | Purpose |
 |---|---|---|
-| `GET` | `/api/scenarios` | preset list and whether Gemini is on |
-| `POST` | `/api/games` | `{"scenario": "flood"}` or `{"prompt": "one sentence"}`, plus optional `seed` and `leader` |
-| `GET` | `/api/games/{id}` | full view: state, event, advisor arguments, timeline, paper |
+| `GET` | `/api/scenarios` | Preset list and whether Gemini is enabled |
+| `POST` | `/api/games` | Start a game: `{"scenario": "flood"}` or `{"prompt": "one sentence"}`, plus optional `seed` and `leader` |
+| `GET` | `/api/games/{id}` | Full view: state, event, advisor arguments, timeline, newspaper |
 | `POST` | `/api/games/{id}/decide` | `{"option_id": "force"}` or `{"order": "free text"}` |
-| `GET` | `/api/games/{id}/newspaper?day=N` | any morning's front page |
-| `GET` | `/api/games/{id}/result` | grade, title, doctrine, declassified secrets, share text |
-| `GET` | `/api/games/{id}/card.svg` | the 1200×630 share card (the page can export it as PNG) |
-| `POST` | `/api/games/{id}/save` · `GET /api/saves` · `POST /api/saves/{id}/load` | JSON saves, replayed on load |
+| `GET` | `/api/games/{id}/newspaper?day=N` | Any morning's front page |
+| `GET` | `/api/games/{id}/result` | Grade, title, doctrine, declassified secrets, share text |
+| `GET` | `/api/games/{id}/card.svg` | 1200×630 share card |
+| `POST` | `/api/games/{id}/save` | Save to JSON |
+| `GET` | `/api/saves` | List saves |
+| `POST` | `/api/saves/{id}/load` | Load a save by replaying it |
 
-Interactive docs are at `/docs`.
+Interactive OpenAPI docs are served at `/docs`.
 
-## Project layout
+## Testing
 
+```bash
+pytest          # 80 passed
 ```
-app.py                 FastAPI server, result card SVG, JSON saves
-warroom/engine.py      world state, decisions, delayed effects, escalation, grading, free-text matching
-warroom/scenarios.py   the five decks (compact effect DSL), custom one-sentence generator
-warroom/advisors.py    personalities, hidden priorities, loyalty, memory, leaks, resignations
-warroom/media.py       the morning newspaper, built from the event log
-warroom/gemini.py      optional Gemini layer with validation and fallbacks
-warroom/cli.py         headless runner and balance sweeps
-static/index.html      the whole frontend: vanilla HTML/CSS/JS
-tests/                 80 pytest tests
-```
+
+The suite covers:
+
+- **Determinism:** every scenario, the same seed and decisions give an identical log, and saves round-trip.
+- **Delayed effects:** they land on the right night, and the paper credits the decision that caused them.
+- **Bounds:** gauges always stay at integers from 0 to 100.
+- **Escalation:** damage grows night after night, then erupts.
+- **Branching:** every flag that a branch checks is actually set by some choice.
+- **Advisors:** warnings, hostility, leaks, resignations.
+- **Newspaper:** subhead numbers match the event log exactly.
+- **Free-text orders:** they are read correctly.
+- **Gemini:** a fake connection checks the output validation and the fallback path.
+- **API:** smoke tests, including a check that a game played through the API ends in the same state as the headless engine.
 
 ## Roadmap
 
-- A recorded demo GIF for this README
-- More decks (cyber-blackout, a coup, a famine) and decks shared as JSON files
-- Mid-game events driven by advisor betrayals (an advisor-led coup attempt)
+- A recorded gameplay GIF for this README
+- More decks (a coup, a famine, a cyber-blackout) and decks loadable from JSON files
+- Advisor-driven events, such as a betrayed General attempting a coup
 - Daily-challenge seeds and a local leaderboard of result cards
-- Sound design: teletype, sirens and a printing press for the morning paper
-- Accessibility pass: reduced-motion mode and full screen-reader labels for the gauges
+- Sound: teletype, sirens, the printing press
+- Accessibility: a reduced-motion mode and screen-reader labels for the gauges
+- Persisting running games across server restarts (today only explicit saves survive a restart)
+
+## Contributing
+
+Issues and pull requests are welcome. Keep the core deterministic: no unseeded randomness, and no network calls on the engine path. New decks go in `warroom/scenarios.py` using the effect DSL documented at the top of the file. Run `pytest` before opening a PR; the content tests check that every deck is complete and that every branch is reachable.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+[MIT](LICENSE)
