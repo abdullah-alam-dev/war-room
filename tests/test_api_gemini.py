@@ -80,6 +80,13 @@ def test_api_matches_headless_engine(client):
     for c in choices:
         local.decide(c)
     assert last["state"] == local.state
+    # the GitHub Pages build routes the same URLs through warroom/web.py inside the browser
+    from warroom import web
+    g2 = json.loads(web.handle("POST", "/api/games", json.dumps({"scenario": "pandemic", "seed": 123})))["body"]
+    for c in choices:
+        r = json.loads(web.handle("POST", f"/api/games/{g2['id']}/decide", json.dumps({"option_id": c})))
+    assert r["status"] == 200 and r["body"]["state"] == local.state
+    assert json.loads(web.handle("GET", "/api/games/nope0000/result"))["status"] == 404
 
 
 def test_full_game_result_and_card(client):

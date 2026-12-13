@@ -172,7 +172,7 @@ header.top{grid-column:1/-1;display:flex;align-items:center;gap:20px;padding:10p
 
 <!-- ================================ START ================================ -->
 <section id="start">
-  <div class="alert-bar"><span class="blip"></span>PRIORITY ONE · ALL CHANNELS</div>
+  <div class="alert-bar"><span class="blip"></span>PRIORITY ONE · ALL CHANNELS<span id="engine" class="hidden" style="margin-left:10px;color:var(--amber)">· ENGINE: BOOTING PYTHON…</span></div>
   <div class="logo">WAR <span>ROOM</span></div>
   <div class="strap">You're in charge. Everything is on fire.</div>
   <p class="lede">Fourteen days. Three advisors who hate each other. Every order you give lands on tomorrow's front page — and comes back to bite you days later. Most leaders collapse their country by day ten.</p>
@@ -201,7 +201,7 @@ header.top{grid-column:1/-1;display:flex;align-items:center;gap:20px;padding:10p
     <div><div class="scen-name" id="scenName"></div><div class="tag" id="leaderName"></div></div>
     <div id="timeline"></div>
     <div class="threat" id="threat"></div>
-    <button class="btn ghost" id="saveBtn" title="Save to a JSON file on the server">Save</button>
+    <button class="btn ghost" id="saveBtn" title="Save this war (replayable JSON)">Save</button>
     <div class="daybig" id="dayBig"></div>
   </header>
 
@@ -258,11 +258,48 @@ const ADV_COLOR = {general:"var(--force)",economist:"var(--econ)",voice:"var(--p
 
 let G = null, choice = null, typing = [], busy = false;
 
+/* Two backends, one frontend: the FastAPI server, or (on GitHub Pages) the same Python
+   engine running in the browser via Pyodide, reached through warroom/web.py. */
+const STATIC = !!window.WARROOM_STATIC;
+let PY = null;
+const SAVES_KEY = "warroom-saves";
+async function bootPython(){
+  const pyodide = await loadPyodide({indexURL: window.WARROOM_PYODIDE});
+  for(const f of window.WARROOM_FILES){
+    const src = await (await fetch("py/" + f)).text();
+    pyodide.FS.mkdirTree("/home/pyodide/" + f.split("/").slice(0,-1).join("/"));
+    pyodide.FS.writeFile("/home/pyodide/" + f, src);
+  }
+  PY = pyodide.pyimport("warroom.web");
+  const chip = $("#engine"); chip.textContent = "· ENGINE ONLINE"; chip.style.color = "var(--green)";
+}
+/* Python boots in the background while the player reads the title screen. */
+const PY_READY = STATIC ? bootPython().catch(err => { $("#engine").textContent = "· ENGINE FAILED: " + err.message; $("#engine").style.color = "var(--red)"; throw err; }) : null;
+async function pyCall(method, path, body){
+  await PY_READY;
+  const r = JSON.parse(PY.handle(method, path, body === undefined ? "" : JSON.stringify(body)));
+  if(r.status >= 400) throw new Error(r.body.detail || "Error " + r.status);
+  return r.body;
+}
+const localSaves = () => JSON.parse(localStorage.getItem(SAVES_KEY) || "{}");
 async function api(path, body){
+  if(STATIC){
+    const method = body === undefined ? "GET" : "POST";
+    if(path === "/api/scenarios") return {scenarios: window.WARROOM_SCENARIOS, gemini: false};
+    if(path === "/api/saves") return {saves: Object.entries(localSaves()).sort((a,b)=>b[1].at-a[1].at).map(([id,s])=>({save_id:id, scenario:s.data.scenario.name, day:s.data.day, leader:s.data.leader}))};
+    const load = path.match(/^\/api\/saves\/(\w+)\/load$/);
+    if(load){ const s = localSaves()[load[1]]; if(!s) throw new Error("No such save."); return await pyCall("POST", "/api/load", s.data); }
+    const r = await pyCall(method, path, body);
+    if(/\/save$/.test(path)){ const all = localSaves(); all[r.save_id] = {data: r.data, at: Date.now()}; localStorage.setItem(SAVES_KEY, JSON.stringify(all)); return {save_id: r.save_id, day: r.day, file: "this browser"}; }
+    return r;
+  }
   const r = await fetch(path, body === undefined ? {} : {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
   const j = await r.json().catch(() => ({}));
   if(!r.ok) throw new Error(j.detail || r.statusText);
   return j;
+}
+async function cardSvg(id){
+  return STATIC ? await pyCall("GET", `/api/games/${id}/card.svg`) : await (await fetch(`/api/games/${id}/card.svg`)).text();
 }
 function toast(msg, ms=4200){ const t=document.createElement("div"); t.className="toast"; t.innerHTML=msg; document.body.append(t); setTimeout(()=>t.remove(), ms); }
 const colorFor = v => v < 25 ? "var(--red)" : v < 50 ? "var(--amber)" : "var(--green)";
@@ -288,7 +325,7 @@ async function start(){
   if($("#prompt").value.trim()) pickCustom();
   if(!choice) return;
   const seed = parseInt($("#seed").value, 10);
-  $("#go").disabled = true; $("#go").textContent = "Briefing…";
+  $("#go").disabled = true; $("#go").textContent = STATIC && !PY ? "Arming the engine…" : "Briefing…";
   try{ enterRoom(await api("/api/games", {...choice, leader: $("#leader").value.trim() || "The Leader", seed: Number.isFinite(seed) ? seed : null})); }
   catch(err){ toast(esc(err.message)); $("#go").disabled=false; $("#go").textContent="Take command ▸"; }
 }
@@ -440,10 +477,10 @@ async function showEnd(){
     <p style="font:italic 20px var(--serif);color:#c9d2de;max-width:760px">${esc(r.epitaph)}</p>
     <p class="mono" style="color:var(--dim);margin-top:10px">Doctrine: ${doc}</p>
     <div class="end-grid">
-      <div><img class="card-img" src="/api/games/${G.id}/card.svg" alt="Result card">
+      <div><img class="card-img" id="cardImg" alt="Result card">
         <div class="row" style="margin-top:14px">
           <button class="btn" id="dlPng">Download card (PNG)</button>
-          <a class="btn ghost" href="/api/games/${G.id}/card.svg" download="warroom-${G.id}.svg">SVG</a>
+          <a class="btn ghost" id="svgLink" download="warroom-${G.id}.svg">SVG</a>
           <button class="btn ghost" id="copyShare">Copy share text</button>
           <button class="btn ghost" id="again">New war</button>
         </div></div>
@@ -453,11 +490,13 @@ async function showEnd(){
         <div class="panel" style="margin-top:14px"><h2>The front pages</h2><div class="front-list">${G.timeline.map(t=>`<div><b>D${t.day}</b> <span style="color:${KIND_COLOR[t.kind]}">■</span> ${esc(t.headline)}</div>`).join("")}</div></div>
       </div>
     </div>`;
+  const cardUrl = URL.createObjectURL(new Blob([await cardSvg(G.id)], {type:"image/svg+xml"}));
+  $("#cardImg").src = cardUrl; $("#svgLink").href = cardUrl;
   setTimeout(()=>{ $("#end").classList.remove("hidden"); setTimeout(()=>document.querySelectorAll(".redact").forEach((x,i)=>setTimeout(()=>x.classList.add("reveal"), i*900)), 900); }, 1400);
   $("#again").onclick = () => { location.hash = ""; location.reload(); };
   $("#copyShare").onclick = async () => { try{ await navigator.clipboard.writeText(r.share_text); toast("Copied: " + esc(r.share_text)); }catch{ prompt("Copy this:", r.share_text); } };
   $("#dlPng").onclick = async () => {
-    const svg = await (await fetch(`/api/games/${G.id}/card.svg`)).text();
+    const svg = await cardSvg(G.id);
     const img = new Image(); img.onload = () => { const c = document.createElement("canvas"); c.width=1200; c.height=630; c.getContext("2d").drawImage(img,0,0);
       const a = document.createElement("a"); a.download = `warroom-${r.title.replace(/\W+/g,"-").toLowerCase()}.png`; a.href = c.toDataURL("image/png"); a.click(); };
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
@@ -466,6 +505,7 @@ async function showEnd(){
 
 /* ------------------------------ boot ------------------------------ */
 (async () => {
+  if(STATIC) $("#engine").classList.remove("hidden");
   const id = location.hash.slice(1);
   if(id){ try{ const p = await api(`/api/games/${id}`); enterRoom(p); return; }catch{ history.replaceState(null,"",location.pathname); } }
   initStart();

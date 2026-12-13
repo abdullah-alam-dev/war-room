@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import json
 import os
-import urllib.request
 
 from .engine import KINDS, Event, Game
 from .media import newspaper
@@ -35,6 +34,7 @@ def ask(prompt: str, as_json: bool = True) -> dict | str | None:
         if transport:
             raw = transport(url, body, headers)
         else:
+            import urllib.request  # imported lazily: the in-browser build never needs it
             req = urllib.request.Request(url, json.dumps(body).encode(), headers, method="POST")
             with urllib.request.urlopen(req, timeout=20) as r:
                 raw = json.load(r)
