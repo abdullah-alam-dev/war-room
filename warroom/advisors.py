@@ -14,7 +14,7 @@ STAT_WORDS = {"approval": "approval", "economy": "the economy", "stability": "st
 
 PROFILES = {
     "general": {
-        "kind": "force", "name": "Gen. Ilse Varga", "role": "Chief of Defence", "rival": "voice",
+        "kind": "force", "watch": ("stability", "approval"), "name": "Gen. Ilse Varga", "role": "Chief of Defence", "rival": "voice",
         "hidden": "stability",
         "secret": "Varga had emergency-powers decrees drafted on day one. Every point of stability bought her another signature.",
         "resign_fx": {"stability": -9, "media": -4},
@@ -33,13 +33,13 @@ PROFILES = {
         "heeded_good": "Yesterday's order held — {delta}. That is what decisiveness buys.",
         "heeded_bad": "We took my line yesterday and {delta}. I own that. We hold the line anyway.",
         "ignored_bad": "You chose to {last} yesterday, and {delta}. I warned you.",
-        "ignored_good": "{Delta}. Fine. You got lucky. Luck is not a strategy.",
+        "ignored_good": "You chose to {last} and {delta}. Fine. You got lucky. Luck is not a strategy.",
         "warning": "That's {n} days straight you've overruled me. My resignation letter is drafted. Don't make me sign it.",
         "hostile": "I've stopped expecting you to listen. Someone in this building has to plan for what comes after you.",
         "farewell": "I serve the country, not this office.",
     },
     "economist": {
-        "kind": "economy", "name": "Dr. Felix Hale", "role": "Treasury Secretary", "rival": "general",
+        "kind": "economy", "watch": ("economy", "treasury"), "name": "Dr. Felix Hale", "role": "Treasury Secretary", "rival": "general",
         "hidden": "treasury",
         "secret": "Hale was quietly protecting a reserve earmarked to bail out Corran Mutual — the bank that still pays his pension.",
         "resign_fx": {"economy": -8, "media": -3},
@@ -58,13 +58,13 @@ PROFILES = {
         "heeded_good": "Yesterday was the prudent call — {delta}. Prudence compounds.",
         "heeded_bad": "We followed my advice and {delta}. Short-term pain. I stand by the model.",
         "ignored_bad": "You decided to {last}. Result: {delta}. I'll send you the invoice.",
-        "ignored_good": "{Delta}. I'll concede the point. The bill comes later — it always does.",
+        "ignored_good": "You chose to {last} and {delta}. I'll concede the point. The bill comes later — it always does.",
         "warning": "{n} days of being overruled. The bond markets notice when a Treasury Secretary stops being listened to. So do I.",
         "hostile": "I've been taking calls from people who'd like to know how stable your government is. I've been honest.",
         "farewell": "I won't put my name to the bankruptcy of a nation.",
     },
     "voice": {
-        "kind": "people", "name": "Rosa Amari", "role": "People's Voice", "rival": "economist",
+        "kind": "people", "watch": ("approval", "media"), "name": "Rosa Amari", "role": "People's Voice", "rival": "economist",
         "hidden": "approval",
         "secret": "Amari was building a movement. If you'd fallen, she had the speech written — and the signatures to replace you.",
         "resign_fx": {"approval": -9, "media": -5},
@@ -83,7 +83,7 @@ PROFILES = {
         "heeded_good": "You listened yesterday and {delta}. That's trust. Spend it wisely.",
         "heeded_bad": "We did the decent thing and {delta}. I'd do it again — and so should you.",
         "ignored_bad": "You chose to {last}. {Delta}. The people noticed who you listened to.",
-        "ignored_good": "{Delta}. Good. But don't mistake quiet for consent.",
+        "ignored_good": "You chose to {last} and {delta}. Good. But don't mistake quiet for consent.",
         "warning": "{n} days running you've shut me out. People ask me why I'm still here. I'm running out of answers.",
         "hostile": "I'm not going to lie to the people for you anymore. They deserve to know what happens in this room.",
         "farewell": "If you won't stand with them, I'll stand with them without you.",
@@ -184,8 +184,10 @@ class Council:
                 lines.append(p["intro"])
             else:
                 mem = a.memory[-1]
-                delta = describe_delta(last["totals"])
-                good = sum(last["totals"].get(k, 0) for k in ("approval", "economy", "stability", "treasury")) >= 0
+                # each advisor judges yesterday by the gauges they actually care about
+                mine = {k: v for k, v in last["totals"].items() if k in p["watch"]}
+                delta = describe_delta(mine) if mine else f"{STAT_WORDS[p['watch'][0]]} didn't move an inch"
+                good = sum(mine.values()) >= 0
                 key = ("heeded_" if mem["heeded"] else "ignored_") + ("good" if good else "bad")
                 lines.append(p[key].format(delta=delta, Delta=_cap(delta), last=_low(last["decision"]["label"])))
             if a.status == "hostile":
