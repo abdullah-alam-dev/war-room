@@ -20,7 +20,7 @@ def movement(stat: str, n: int) -> str:
 
 
 def subhead(totals: dict) -> str:
-    ranked = sorted(totals.items(), key=lambda kv: (-abs(kv[1]), kv[0]))[:2]
+    ranked = sorted(totals.items(), key=lambda kv: (kv[0] == "media", -abs(kv[1]), kv[0]))[:2]
     if not ranked:
         return "The country holds its breath as nothing moves"
     return "; ".join(movement(s, n) for s, n in ranked)

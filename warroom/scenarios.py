@@ -56,7 +56,7 @@ def opt(oid: str, kind: str, spec: tuple) -> Option:
 
 def E(title, brief, force, economy, people, pressure="app-2 sta-2", when=None) -> Event:
     options = [opt("force", "force", force), opt("economy", "economy", economy), opt("people", "people", people),
-               Option("stall", "stall", "Stall for time and commission a report", f"SILENCE FROM THE WAR ROOM AS {title.upper()} DEEPENS",
+               Option("stall", "stall", "Stall for time and commission a report", f"WAR ROOM STALLS ON ‘{title.upper()}’",
                       {"treasury": 1, "media": -3}, [], [], False)]
     return Event("", title, brief, options, parse_fx(pressure)[0], when)
 
