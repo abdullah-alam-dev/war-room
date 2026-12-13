@@ -181,7 +181,7 @@ def card_svg(r: dict) -> str:
     sub = escape(r["best_headline"]["subhead"]) if r["best_headline"] else ""
     status = f"SURVIVED {DAYS}/{DAYS} DAYS" if r["survived"] else f"COLLAPSED ON DAY {r['days']}"
     epi_svg = _tspans(r["epitaph"], 46, 60, 30, 3)
-    head_svg = _tspans(r["best_headline"]["headline"] if r["best_headline"] else "", 24, 780, 28, 3)
+    head_svg = _tspans(r["best_headline"]["headline"] if r["best_headline"] else "", 21, 780, 28, 3)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <style>.m{{font-family:'Courier New',monospace;font-weight:700}}.s{{font-family:Georgia,serif}}.h{{font-family:Impact,'Arial Black',sans-serif}}</style>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0f15"/><stop offset="1" stop-color="#151b26"/></linearGradient>
@@ -189,7 +189,7 @@ def card_svg(r: dict) -> str:
 <rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#grid)" opacity=".6"/>
 <rect x="0" y="0" width="1200" height="8" fill="{accent}"/>
 <text x="60" y="70" class="m" fill="{accent}" font-size="22" letter-spacing="6">WAR ROOM // AFTER-ACTION REPORT</text>
-<text x="60" y="110" class="m" fill="#8a96a8" font-size="20">{escape(r['scenario'].upper())} · {escape(r['leader'].upper())} · {status}</text>
+<text x="60" y="110" class="m" fill="#8a96a8" font-size="16">{escape(r['scenario'].upper())} · {escape(r['leader'].upper())} · {status}</text>
 <text x="60" y="200" class="h" fill="#e8edf3" font-size="84">{escape(r['title'].upper())}</text>
 <text x="60" y="245" class="s" fill="#b8c2d0" font-size="22" font-style="italic">{epi_svg}</text>
 {''.join(bars)}

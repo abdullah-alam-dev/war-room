@@ -10,6 +10,7 @@ reproduce the same game, byte for byte.
 from __future__ import annotations
 
 import random
+import re
 from dataclasses import asdict, dataclass, field
 
 from .advisors import Council
@@ -310,11 +311,11 @@ class Game:
             title, epitaph = COLLAPSE[self.collapse]
         elif score >= 72:
             title = "Saviour"
-        elif doc["force"] >= 0.4:
+        elif doc["force"] >= 0.45:
             title = "Iron Fist"
-        elif doc["economy"] >= 0.4:
+        elif doc["economy"] >= 0.45:
             title = "The Accountant"
-        elif doc["people"] >= 0.4:
+        elif doc["people"] >= 0.45:
             title = "The Bleeding Heart"
         elif doc["stall"] >= 0.3:
             title = "The Ditherer"
@@ -395,7 +396,6 @@ def interpret_order(text: str, event: Event) -> dict:
     Each option scores 1 point per doctrine keyword and 2 per word it shares with the option's
     own label. Options under a quarter of the top score are dropped; unrecognised orders stall.
     """
-    import re
     words = re.findall(r"[a-z]+", text.lower())
     vocab = {k: set(v.split()) for k, v in INTENT_WORDS.items()}
     scores = {}
