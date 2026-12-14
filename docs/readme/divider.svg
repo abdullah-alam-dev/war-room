@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 64" width="1200" height="64" role="img"><style>text{font-family:Verdana,Geneva,sans-serif}
+@keyframes pulse{0%{opacity:.9;transform:scale(.35)}70%{opacity:0}100%{opacity:0;transform:scale(1)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+@keyframes sweep{0%{transform:translateX(-350px) skewX(-18deg)}100%{transform:translateX(1400px) skewX(-18deg)}}
+.ring{transform-origin:center;transform-box:fill-box;animation:pulse 2.6s ease-out infinite}
+.blink{animation:blink 1.6s ease-in-out infinite}
+.floaty{animation:floaty 4s ease-in-out infinite}
+.flow{stroke-dasharray:8 8;animation:dash 1.2s linear infinite}
+</style>
+<rect width="1200" height="64" rx="32" fill="#0d1119"/>
+<path d="M40 32H1160" stroke="#ff4d4d" stroke-width="3" class="flow"/>
+<circle cx="600" cy="32" r="10" fill="#ffb020" class="blink"/>
+<rect x="330" y="10" width="540" height="44" rx="22" fill="#141a26" stroke="#2a3852"/>
+<text x="600" y="40" text-anchor="middle" font-size="19" font-weight="bold" fill="#f4f7ff">14 DAYS &#160;•&#160; 3 ADVISORS &#160;•&#160; 1 NEWSPAPER</text></svg>
