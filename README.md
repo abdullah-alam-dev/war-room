@@ -42,6 +42,10 @@ fight over every order — and a newspaper judges you every morning.**
 
 ---
 
+<div align="center">
+<img src="docs/readme/crisis-map.svg" alt="Animated crisis map: pulsing hotspots, the three advisors arguing, day counter advancing to day 14" width="100%">
+</div>
+
 ## ⏱️ Your first 60 seconds
 
 1. **Pick your disaster** — a nameless fever, a market crash, first contact, a rogue grid AI, a flood — or type your own in one sentence: *"the volcano under the capital is waking up."*
@@ -73,6 +77,10 @@ Every morning for 14 days, a new disaster lands on your desk. Three advisors wit
 </div>
 
 ---
+
+<div align="center">
+<img src="docs/readme/headline-ticker.svg" alt="Animated newspaper headline ticker: the morning paper judges you" width="100%">
+</div>
 
 ## 🎖️ The cabinet
 
@@ -296,6 +304,10 @@ sta+4 eco-6 app-2 +cordon ; @3 app-5 med-4 ~Families trapped behind the port cor
 ```
 
 ---
+
+<div align="center">
+<img src="docs/readme/divider.svg" alt="Animated divider: 14 days, 3 advisors, 1 newspaper" width="100%">
+</div>
 
 ## ⚠️ Honest limitations
 
