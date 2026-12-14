@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 110" width="1200" height="110" role="img"><style>text{font-family:Verdana,Geneva,sans-serif}
+@keyframes pulse{0%{opacity:.9;transform:scale(.35)}70%{opacity:0}100%{opacity:0;transform:scale(1)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+@keyframes sweep{0%{transform:translateX(-350px) skewX(-18deg)}100%{transform:translateX(1400px) skewX(-18deg)}}
+.ring{transform-origin:center;transform-box:fill-box;animation:pulse 2.6s ease-out infinite}
+.blink{animation:blink 1.6s ease-in-out infinite}
+.floaty{animation:floaty 4s ease-in-out infinite}
+.flow{stroke-dasharray:8 8;animation:dash 1.2s linear infinite}
+
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-1200px)}}
+.tick{animation:tick 22s linear infinite}
+</style>
+<rect width="1200" height="110" rx="18" fill="#0d1119"/>
+<rect x="0" y="0" width="210" height="110" fill="#ff4d4d"/>
+<text x="105" y="48" text-anchor="middle" font-size="21" font-weight="bold" fill="#fff">BREAKING</text>
+<text x="105" y="78" text-anchor="middle" font-size="15" fill="#ffe1e1">every morning</text>
+<g class="tick"><text x="240" y="68" font-size="24" font-weight="bold" fill="#e8eefb">📰 THE MORNING PAPER JUDGES YOU &#160;•&#160; CORDON RIOT ENTERS DAY FOUR &#160;•&#160; GENERAL THREATENS RESIGNATION &#160;•&#160; MARKETS HOLD THEIR BREATH &#160;•&#160; 14 DAYS. 3 ADVISORS. NO GOOD OPTIONS. &#160;•&#160; </text><text x="1440" y="68" font-size="24" font-weight="bold" fill="#e8eefb">📰 THE MORNING PAPER JUDGES YOU &#160;•&#160; CORDON RIOT ENTERS DAY FOUR &#160;•&#160; GENERAL THREATENS RESIGNATION &#160;•&#160; MARKETS HOLD THEIR BREATH &#160;•&#160; 14 DAYS. 3 ADVISORS. NO GOOD OPTIONS. &#160;•&#160; </text></g>
+<rect x="210" y="0" width="990" height="110" fill="none"/></svg>
